@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! ❤️</title>
+    <style>
+        /* Desain Dasar */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fecfef);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #333;
+        }
+
+        /* Kartu Ucapan */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            border: 2px solid #fff;
+            animation: fadeIn 1.5s ease-in-out;
+            z-index: 10;
+        }
+
+        /* Foto Pacar */
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff758c;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #ff4757;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Tombol Interaktif */
+        .btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+            box-shadow: 0 5px 10px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn:hover {
+            background: #ff6b81;
+            transform: scale(1.05);
+        }
+
+        /* Efek Animasi Hati Berjatuhan */
+        .heart {
+            position: absolute;
+            color: #ff758c;
+            font-size: 20px;
+            animation: float 4s linear infinite;
+            opacity: 0.8;
+            bottom: -10px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kartu Ucapan -->
+    <div class="card">
+        <!-- Ganti link gambar di bawah ini dengan foto pacarmu -->
+        <img class="profile-img" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500" alt="Foto Pacar">
+        
+        <h1 id="title">Happy Birthday, Sayang! 🎉❤️</h1>
+        
+        <p id="text">
+            Selamat ulang tahun untuk orang yang paling berharga di hidupku. Terima kasih sudah hadir dan membawa banyak kebahagiaan. Semoga di usia yang baru ini, kamu selalu diberikan kesehatan, kebahagiaan, dan semua impianmu tercapai. I love you! Spasi dan seterusnya...
+        </p>
+
+        <button class="btn" onclick="gantiPesan()">Klik di Sini ❤️</button>
+    </div>
+
+    <!-- Script untuk Efek Hati & Interaksi -->
+    <script>
+        // Membuat efek hati berjatuhan secara otomatis
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // Fungsi interaktif saat tombol diklik
+        function gantiPesan() {
+            document.getElementById('title').innerHTML = "Janji Bersama 👩‍❤️‍👨";
+            document.getElementById('text').innerHTML = "Aku beruntung banget punya kamu. Semoga kita bisa terus ngerayain ulang tahun kamu di tahun-tahun berikutnya bersama-sama ya. Sini peluk virtual! 🤗✨";
+            
+            // Mempercepat munculnya hati sebagai efek selebrasi
+            for(let i=0; i<20; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
